@@ -39,6 +39,15 @@ On Android 6.0+ Doze mode batches alarms; even exact "while idle" alarms are lim
 - **Requires Google Play services.** On devices without GMS installed there is no connection to keep alive, so the tool has no effect. It targets devices that ship with (or have flashed) GMS but suffer aggressive push killing by the local ROM.
 - **Exact-alarm permission matters.** On Android 12+, if the exact-alarm permission is not granted, heartbeats fall back to inexact `setAndAllowWhileIdle` scheduling and may be delayed by Doze batching (roughly one alarm per 9 minutes per app).
 
+### Comparison with Xposed modules (e.g. fcmfix)
+
+You'll often see recommendations on Xiaohongshu, Coolapk, etc. to "fix FCM with an Xposed module (fcmfix, etc.)". Both target the same problem but take different approaches:
+
+- **Xposed module (more thorough):** It works at a lower level — hooking the system framework to modify how the FCM persistent connection is maintained at its root, so it's generally **more stable and less affected by the ROM or Doze**. The trade-off is that it requires **unlocking the bootloader + installing an Xposed/LSPosed framework**, which adds prerequisites and carries warranty/security risks if misused.
+- **This app (easier):** It keeps the connection alive by sending periodic heartbeat broadcasts, **no root, no bootloader unlock, no prerequisites** — install and run, friendlier and lighter for everyday users.
+
+In short: an Xposed module is **more stable** because it fixes the issue at the root; this app is **easier to use** because it needs no root and no setup. If you enjoy tinkering and want maximum stability, go Xposed; if you just want it to work without touching the bootloader, this app is the lower-friction choice.
+
 License
 -------
 
