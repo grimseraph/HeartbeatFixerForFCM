@@ -58,16 +58,19 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/')
         with:
           body: |
-            ## Heartbeat Fixer for FCM — modernized fork
+            ## Heartbeat Fixer for FCM — v2.1.0
 
-            Maintained fork of [HeartbeatFixerForGCM](https://github.com/shaobin0604/HeartbeatFixerForGCM) (© 2015 Bin Shao). GCM was shut down in 2019, but FCM (Firebase Cloud Messaging) keeps the same persistent connection inside Google Play services — and the same heartbeat trick still works. This app keeps that connection alive on devices where the local ROM aggressively kills FCM pushes.
+            ### What's New in v2.1.0
+            - **FCM Connection Diagnostics**: Added in-app one-tap access to Google Play services' hidden `GcmDiagnostics` (`com.google.android.gms.gcm.GcmDiagnostics`). Directly inspect live socket connection to `mtalk.google.com:5228`, connection uptime, and heartbeat history.
+            - **Autostart & Background Settings Shortcut**: Added shortcut to HyperOS / MIUI Autostart manager (`miui.intent.action.OP_AUTO_START` / `com.miui.securitycenter`), with graceful fallback to system application details on other ROMs.
+            - **Full Chinese Localization**: Complete native Simplified Chinese UI (`values-zh-rCN`) including interface and interval picker dialogs.
+            - **Android 11+ Package Visibility**: Declared `<queries>` for GMS and MIUI security center for reliable cross-app intent launches.
 
-            ### What was modernized (v2.0)
-            - **Re-targeted to FCM** — heartbeat broadcasts are now sent *explicitly* to `com.google.android.gms` / `com.google.android.gsf`. Implicit broadcasts stopped reaching other apps on Android 8.0, which is why the original silently broke.
-            - **Doze-aware scheduling** — `setExactAndAllowWhileIdle()` with Android 12+ exact-alarm permission handling and a graceful inexact fallback.
-            - **Survives reboots & updates** — `BootReceiver` replaces the old `NetworkStateReceiver` (its `CONNECTIVITY_CHANGE` broadcast stopped firing on Android 7); the alarm chain self-reschedules after boot and app updates (`MY_PACKAGE_REPLACED`).
-            - **Modern stack** — Gradle 8.7 / AGP 8.5.2, `compileSdk`/`targetSdk` 34, AndroidX + Material 3 UI (master switch, interval picker, one-tap shortcuts for exact-alarm permission and battery-optimization exemption).
-            - **Less bloat** — removed ads, in-app billing, Firebase Analytics and other obsolete libraries (~30 classes → 4 core classes).
+            ### Core Highlights
+            - **FCM Heartbeat Keep-alive** — sends periodic explicit heartbeats (`GTALK_HEARTBEAT` / `MCS_HEARTBEAT`) to keep push connections alive on aggressive ROMs.
+            - **Survives Reboots & Updates** — automatically restores the self-perpetuating alarm chain on boot and app updates.
+            - **Doze-aware Scheduling** — `setExactAndAllowWhileIdle()` with Android 12+ exact-alarm permission handling and battery optimization exemption shortcut.
+            - **Lightweight & Clean** — no root, no ads, no analytics, no network permissions requested.
 
             ### Read before use
             - **Effectiveness is empirical.** The `GTALK_HEARTBEAT` / `MCS_HEARTBEAT` intents are internal, undocumented Google actions. Whether the current Play services version honors them is not guaranteed — the only real proof is measuring push latency on vs. off.
