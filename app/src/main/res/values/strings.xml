@@ -20,6 +20,14 @@
     <string name="toast_heartbeat_fixer_on">Heartbeat Fixer is ON</string>
     <string name="toast_heartbeat_fixer_off">Heartbeat Fixer is OFF</string>
 
+    <string name="pref_category_tools">Tools &amp; Diagnostics</string>
+    <string name="pref_fcm_diagnostics_title">FCM connection diagnostics</string>
+    <string name="pref_fcm_diagnostics_summary">Inspect live mtalk.google.com connection and heartbeat status</string>
+    <string name="pref_autostart_settings_title">Autostart &amp; background settings</string>
+    <string name="pref_autostart_settings_summary_xiaomi">Tap to open HyperOS / MIUI Autostart manager</string>
+    <string name="pref_autostart_settings_summary_generic">Tap to open system application settings</string>
+    <string name="toast_fcm_diagnostics_not_found">Google Play services diagnostics not found</string>
+
     <string name="snackbar_exact_alarm_needed">Exact alarm permission is required for precise heartbeats</string>
     <string name="action_grant">Grant</string>
 </resources>

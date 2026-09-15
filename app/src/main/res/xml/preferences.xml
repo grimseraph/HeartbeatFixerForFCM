@@ -33,4 +33,18 @@
             android:persistent="false"
             android:title="@string/pref_battery_optimization_title" />
     </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="pref_category_tools"
+        android:title="@string/pref_category_tools">
+        <Preference
+            android:key="pref_fcm_diagnostics"
+            android:persistent="false"
+            android:title="@string/pref_fcm_diagnostics_title"
+            android:summary="@string/pref_fcm_diagnostics_summary" />
+        <Preference
+            android:key="pref_autostart_settings"
+            android:persistent="false"
+            android:title="@string/pref_autostart_settings_title" />
+    </PreferenceCategory>
 </PreferenceScreen>

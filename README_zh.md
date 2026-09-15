@@ -28,12 +28,15 @@ Android 与 Google 推送服务器之间维持着一条长期存在的 TCP 连�
 
 它每隔 x 分钟向 Google Play 服务发送一次心跳请求（`GTALK_HEARTBEAT` / `MCS_HEARTBEAT` 广播），间隔可由你自行设定。设为 5 分钟就能保活用于推送通知的 FCM 连接。
 
-### 现代化改动（v2.0）
+### 现代化改动（v2.0 & v2.1）
 
 - Gradle 8.7 + Android Gradle Plugin 8.5，`compileSdk`/`targetSdk` 34，`minSdk` 21，AndroidX + Material 3
 - 心跳广播现在**显式**发送给 `com.google.android.gms` / `com.google.android.gsf`（自 Android 8.0 起，隐式广播不再送达其他应用）
 - `setExactAndAllowWhileIdle()` 闹钟，配合 Android 12+ 的**精确闹钟权限**处理，并在未授权时优雅降级为不精确闹钟
 - App 内提供快捷入口，用于授予精确闹钟权限、并将应用**排除出电池优化**（Doze 模式下稳定心跳所必需）
+- **一键打开 FCM 连接诊断**（`GcmDiagnostics`）：直达 Google Play 服务内置诊断界面，秒级确认与 `mtalk.google.com:5228` 的真实长连接状态、在线时长与心跳记录
+- **ROM 自启动与后台管理快捷直达**：针对 HyperOS / MIUI 提供一键跳转自启动管理页（其他系统回退至应用详情）
+- **完整简体中文支持**：界面、对话框与说明全量本地化
 - 重启和应用更新后自动重新排程
 - 移除了所有过时包袱：广告、应用内购买、Firebase Analytics、仅 jcenter 可用的库（Crouton、Calligraphy 等）
 

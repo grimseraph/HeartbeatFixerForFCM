@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name">FCM 心跳保活</string>
+
+    <string name="switch_title">心跳修复器</string>
+
+    <string name="pref_category_settings">心跳间隔设置</string>
+    <string name="pref_gcm_heartbeat_interval_wifi_title">Wi-Fi 心跳间隔</string>
+    <string name="pref_gcm_heartbeat_interval_mobile_title">移动网络心跳间隔</string>
+
+    <string name="pref_category_permissions">权限与系统优化</string>
+    <string name="pref_exact_alarm_title">精确闹钟权限</string>
+    <string name="pref_exact_alarm_summary_granted">已授权，心跳将准时触发</string>
+    <string name="pref_exact_alarm_summary_denied">点击去授权，否则休眠中心跳可能被推迟</string>
+    <string name="pref_battery_optimization_title">忽略电池优化</string>
+    <string name="pref_battery_optimization_summary_ignored">已设为不受限制，休眠（Doze）下可持续保活</string>
+    <string name="pref_battery_optimization_summary_optimized">点击将本应用加入白名单，确保心跳不被系统杀死</string>
+
+    <string name="pref_category_tools">工具与诊断</string>
+    <string name="pref_fcm_diagnostics_title">FCM 连接诊断</string>
+    <string name="pref_fcm_diagnostics_summary">直接查看与 mtalk.google.com 的连接与心跳状态</string>
+    <string name="pref_autostart_settings_title">自启动与后台管理</string>
+    <string name="pref_autostart_settings_summary_xiaomi">点击打开 HyperOS / MIUI 自启动管理页面</string>
+    <string name="pref_autostart_settings_summary_generic">点击打开系统应用详情设置</string>
+    <string name="toast_fcm_diagnostics_not_found">未找到 Google Play 服务诊断入口</string>
+
+    <string name="toast_heartbeat_fixer_on">心跳保活已开启</string>
+    <string name="toast_heartbeat_fixer_off">心跳保活已关闭</string>
+
+    <string name="snackbar_exact_alarm_needed">精准心跳需要授予精确闹钟权限</string>
+    <string name="action_grant">去授权</string>
+</resources>

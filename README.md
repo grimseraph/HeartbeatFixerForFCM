@@ -16,12 +16,14 @@ Android keeps a single long-lived TCP connection to Google's push servers and pi
 
 It sends a heartbeat request (`GTALK_HEARTBEAT` / `MCS_HEARTBEAT` broadcast to Google Play services) every x minutes, where you can choose the interval. Setting it to 5 minutes will keep alive the FCM connection used for push notifications.
 
-### What was modernized (v2.0)
-
+### Modernization (v2.0 & v2.1)
 - Gradle 8.7 + Android Gradle Plugin 8.5, `compileSdk`/`targetSdk` 34, `minSdk` 21, AndroidX + Material 3
-- Heartbeat broadcasts are now sent **explicitly** to `com.google.android.gms` / `com.google.android.gsf` (implicit broadcasts no longer reach other apps since Android 8.0)
-- `setExactAndAllowWhileIdle()` alarms with **exact-alarm permission** handling on Android 12+, and a graceful inexact fallback
-- In-app shortcuts to grant the exact-alarm permission and exempt the app from **battery optimization** (needed for reliable heartbeats in Doze mode)
+- Heartbeat broadcasts are now sent **explicitly** to `com.google.android.gms` / `com.google.android.gsf` (implicit broadcasts no longer work since Android 8.0)
+- `setExactAndAllowWhileIdle()` alarms with Android 12+ **exact-alarm permission** handling, plus graceful fallback to inexact alarms
+- In-app shortcuts to grant the exact-alarm permission and **exempt the app from battery optimization** (required for reliable heartbeats in Doze mode)
+- **One-tap FCM connection diagnostics** (`GcmDiagnostics`): directly inspect Google Play services' live socket state to `mtalk.google.com:5228`, connection uptime, and heartbeat history
+- **ROM autostart & background settings shortcut**: opens HyperOS / MIUI Autostart manager with graceful fallback to app details on other ROMs
+- **Full Simplified Chinese localization**: native UI and interval choices for Chinese ROM users
 - Reschedules automatically after reboot and app updates
 - Removed all obsolete baggage: ads, in-app billing, Firebase Analytics, jcenter-only libraries (Crouton, Calligraphy, etc.)
 

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="gcm_heartbeat_intervals_mobile">
+        <item>1 分钟 (极激进)</item>
+        <item>2 分钟</item>
+        <item>3 分钟</item>
+        <item>4 分钟</item>
+        <item>5 分钟 (推荐)</item>
+        <item>6 分钟</item>
+        <item>7 分钟</item>
+        <item>8 分钟</item>
+        <item>9 分钟</item>
+        <item>10 分钟</item>
+        <item>11 分钟</item>
+        <item>12 分钟</item>
+        <item>13 分钟</item>
+        <item>14 分钟</item>
+        <item>15 分钟</item>
+        <item>16 分钟</item>
+        <item>17 分钟</item>
+        <item>18 分钟</item>
+        <item>19 分钟</item>
+        <item>20 分钟</item>
+        <item>21 分钟</item>
+        <item>22 分钟</item>
+        <item>23 分钟</item>
+        <item>24 分钟</item>
+        <item>25 分钟</item>
+        <item>26 分钟</item>
+        <item>27 分钟</item>
+        <item>28 分钟 (Android 默认)</item>
+    </string-array>
+
+    <string-array name="gcm_heartbeat_intervals_wifi">
+        <item>1 分钟 (极激进)</item>
+        <item>2 分钟</item>
+        <item>3 分钟</item>
+        <item>4 分钟</item>
+        <item>5 分钟 (推荐)</item>
+        <item>6 分钟</item>
+        <item>7 分钟</item>
+        <item>8 分钟</item>
+        <item>9 分钟</item>
+        <item>10 分钟</item>
+        <item>11 分钟</item>
+        <item>12 分钟</item>
+        <item>13 分钟</item>
+        <item>14 分钟</item>
+        <item>15 分钟 (Android 默认)</item>
+    </string-array>
+</resources>

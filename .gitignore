@@ -10,3 +10,11 @@ iab.key
 release.keystore
 keystore.properties
 build_release_*.log
+
+# Local handoff and internal documentation (DO NOT PUSH TO GITHUB)
+AGENTS.md
+CHANGELOG.md
+docs/
+docs_handoff_internal/
+internal_docs/
+
